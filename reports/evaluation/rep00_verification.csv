@@ -1,0 +1,16 @@
+Check,Passed
+Validation primary population,True
+Validation discovery population,True
+Test primary population,True
+Test discovery population,True
+Test cold-start population,True
+Test warm-start population,True
+Test new-to-catalog products,True
+Validation NDCG reproduced,True
+Independent test NDCG reproduced,True
+Native primary complete-list counts,True
+Native discovery metrics remain zero,True
+Native discovery coverage remains zero,True
+Fallback complete coverage,True
+All ranking metrics within valid bounds,True
+Expected evaluation record count,True

@@ -1,64 +1,310 @@
+
 # eCommerce Product Recommendation System
 
-A capstone project exploring product recommendations from historical customer purchase patterns using the UCI Online Retail dataset.
+An applied research project investigating product
+recommendations using historical customer purchase
+patterns from the UCI Online Retail dataset.
 
-## Project overview
+Developed as a capstone project for the Postgraduate
+Diploma in Artificial Intelligence and Machine Learning
+(PGDAIML) at the Asian Institute of Management (AIM).
 
-This project investigates how historical customer-product purchase interactions can support an eCommerce product recommendation system. The work covers data understanding, preprocessing, exploratory data analysis, feature engineering, model implementation and comparison, and evaluation of ethical and practical limitations.
+## 1. Project Overview
 
-The recommendation task is based on historical purchase behavior (implicit feedback). The dataset does not contain explicit product ratings.
+This project investigates how historical transaction
+data can support personalized product recommendations
+for an eCommerce retailer.
 
-## Dataset
+The research distinguishes between two recommendation
+objectives:
 
-The project uses the **Online Retail** dataset from the UCI Machine Learning Repository.
+- Primary: Subsequent-period product recommendations,
+  including previously purchased products.
+- Secondary: Discovery of previously unpurchased
+  products within the historical catalog.
 
-- **Dataset:** Online Retail
-- **Repository:** https://archive.ics.uci.edu/dataset/352/online+retail
-- **DOI:** https://doi.org/10.24432/C5BW33
-- **Citation:** Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository.
+The system uses implicit purchase feedback rather
+than explicit customer ratings.
 
-The dataset will be obtained from its official source. Raw data files are not committed to this repository at this stage.
+## 2. Research Objectives
 
-## Repository structure
+- Understand customer purchasing behavior.
+- Prepare and analyze historical transaction data.
+- Compare baseline and machine learning approaches.
+- Select a recommendation model using chronological
+  validation and ranking metrics.
+- Evaluate the selected model on an independent
+  temporal test partition.
+- Assess explainability, reliability, fairness,
+  risks and governance considerations.
+- Provide reproducible research and reusable code.
 
-```text
-.
-├── data/
-├── notebooks/
-├── src/
-├── models/
-├── reports/
-├── presentations/
-├── README.md
-├── requirements.txt
-└── .gitignore
+## 3. Dataset
+
+The project uses the Online Retail dataset from the
+UCI Machine Learning Repository.
+
+| Dataset characteristic | Value |
+|---|---:|
+| Original transaction records | 541,909 |
+| Deduplicated records | 536,641 |
+| Corrected merchandise records | 391,187 |
+| Customers | 4,335 |
+| Products | 3,660 |
+| Invoices | 18,405 |
+| Merchandise value | GBP 8,737,227.64 |
+
+Dataset source:
+https://archive.ics.uci.edu/dataset/352/online+retail
+
+DOI:
+https://doi.org/10.24432/C5BW33
+
+Refer to [Dataset Documentation](data/README.md)
+for preprocessing and data governance details.
+
+## 4. Research Methodology
+
+The research follows chronological partitioning
+to preserve the temporal ordering of historical
+and subsequent-period transactions.
+
+| Partition | Records |
+|---|---:|
+| Training | 275,608 |
+| Validation | 52,821 |
+| Independent test | 62,758 |
+| Combined historical data | 328,429 |
+
+Five recommendation families were investigated:
+
+- Global Popularity
+- Personalized Repeat-Purchase
+- Item-Based Collaborative Filtering
+- Implicit Matrix Factorization
+- Association Rule Mining
+
+A total of 37 candidate configurations were
+evaluated during model selection.
+
+The principal selection metric was native primary
+NDCG@10.
+
+## 5. Selected Recommendation Model
+
+The selected candidate is REP-00:
+Personalized Repeat-Purchase.
+
+REP-00 ranks historically purchased products using:
+
+1. Purchase frequency in descending order.
+2. Recency in ascending order.
+3. StockCode in ascending string order.
+
+The candidate was selected based on its validation
+performance rather than an assumption that more
+complex models would necessarily perform better.
+
+The selected approach is a deterministic,
+history-based recommendation method.
+
+## 6. Principal Research Findings
+
+### Ranking Performance
+
+| Metric | Result |
+|---|---:|
+| Validation native primary NDCG@10 | 0.289832372544 |
+| Test native primary NDCG@10 | 0.317717177694 |
+| Absolute difference | 0.027884805150 |
+
+The independent test result represents offline
+ranking performance, not demonstrated commercial
+uplift.
+
+### Recommendation Coverage
+
+| Task | Native Top-10 | Fallback Top-10 |
+|---|---:|---:|
+| Primary | 91.99% | 100% |
+| Discovery | 0% | 100% |
+
+Coverage is measured within the respective eligible
+evaluation populations.
+
+The popularity fallback improves list completeness
+but does not establish personalized discovery.
+
+### Structural Limitations
+
+- Historical interaction sparsity: 98.43%.
+- Independent test cold-start customers: 253.
+- Cold-start share: 15.54%.
+- Native discovery is unavailable under REP-00.
+- Popularity fallback increases product exposure
+  concentration.
+- Protected demographic attributes are unavailable.
+
+## 7. Responsible AI and Governance
+
+The research investigates:
+
+- Intrinsic recommendation explainability.
+- Temporal evaluation integrity.
+- Model limitations and reliability.
+- Behavioral recommendation disparities.
+- Product exposure concentration.
+- AI and information security risks.
+- Selected standards-based governance criteria.
+
+Six standards and guidance references inform
+the governance assessment:
+
+- ISO/IEC 42001
+- ISO/IEC 23894
+- ISO/IEC 25010
+- ISO/IEC TR 24027
+- ISO 31000
+- ISO/IEC 27001
+
+The assessment is research-specific and does not
+constitute certification or a formal conformity audit.
+
+## 8. Repository Structure
+
+    ecommerce-product-recommendation/
+    |
+    |-- data/
+    |   |-- raw/
+    |   |-- interim/
+    |   |-- processed/
+    |   `-- README.md
+    |
+    |-- models/
+    |   |-- rep00_config.json
+    |   `-- README.md
+    |
+    |-- notebooks/
+    |   |-- Tanhueco_Pillar5_Capstone.ipynb
+    |   `-- README.md
+    |
+    |-- presentations/
+    |   |-- Business Deck.pptx
+    |   |-- Technical Deck.pdf
+    |   `-- README.md
+    |
+    |-- reports/
+    |   |-- evaluation/
+    |   |-- governance/
+    |   `-- README.md
+    |
+    |-- src/
+    |   |-- __init__.py
+    |   |-- data_preparation.py
+    |   |-- recommendation.py
+    |   |-- evaluation.py
+    |   |-- model_artifact.py
+    |   `-- README.md
+    |
+    |-- requirements.txt
+    |-- requirements-notebook.txt
+    |-- .gitignore
+    `-- README.md
+
+Raw datasets and generated customer-level model
+artifacts are retained locally and excluded from Git.
+
+## 9. Reproducibility
+
+The standalone implementation was locally tested
+using Python 3.13.14 on Windows.
+
+### Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
-## Project status
+### Prepare the Dataset
 
-**In progress.** Dataset understanding and initial preprocessing have been documented. Applied exploratory data analysis is the next planned stage. Modeling, final reporting, and presentations will be added as the project progresses.
+Download the original Online Retail Excel dataset
+and place it at:
 
-## Environment setup
+`data/raw/online retail.xlsx`
 
-1. Create and activate a Python virtual environment.
-2. Install dependencies:
+### Execute the Standalone Modules
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+From the repository root:
 
-3. Follow `data/README.md` to obtain and place the dataset locally.
-4. Open the notebooks in `notebooks/`.
+```bash
+python -m src.data_preparation
+python -m src.recommendation
+python -m src.evaluation
+python -m src.model_artifact
+```
 
-Dependency versions will be pinned after the project environment is finalized.
+### Local Verification Results
 
-## Reproducibility and data handling
+| Module | Checks Passed |
+|---|---:|
+| Data preparation | 9/9 |
+| Recommendation | 13/13 |
+| Evaluation | 15/15 |
+| Model artifact | 8/8 |
+| Total | 45/45 |
 
-- The notebook and reusable source code will document the project workflow.
-- Raw datasets and local environment files should not be committed.
-- Dataset provenance and preprocessing decisions will be documented.
-- Model artifacts and evaluation results will be added after model development.
+The standalone implementation reproduced the
+principal notebook evaluation metrics within
+a numerical tolerance of 1e-9.
 
-## License
+The complete experimental workflow remains
+documented in the research notebook.
 
-A repository license has not yet been selected. The dataset remains subject to the terms provided by its official source.
+Independent clean-environment reproduction
+has not yet been demonstrated.
+
+## 10. Research Deliverables
+
+- [Research Notebook](notebooks/Tanhueco_Pillar5_Capstone.ipynb)
+- [Business Presentation](presentations/Business%20Deck.pptx)
+- [Technical Presentation](presentations/Technical%20Deck.pdf)
+- [Evaluation Evidence](reports/evaluation/)
+- [Model Configuration](models/rep00_config.json)
+- [Reusable Source Code](src/)
+- [Research Reports](reports/)
+- [Final Research Report](reports/Tanhueco_Pillar5_Final_Report.pdf)
+
+## 11. Intended Use and Limitations
+
+This project is an offline research prototype.
+
+It is intended to support research, education and
+technical feasibility assessment of historical
+purchase-based recommendation systems.
+
+The findings do not establish:
+
+- Causal commercial uplift.
+- Production service reliability.
+- Demographic fairness.
+- Formal standards conformity.
+- Readiness for unrestricted operational deployment.
+
+Further validation and risk treatment would be
+required before production adoption.
+
+## 12. Author
+
+Timothy Tanhueco
+
+Postgraduate Diploma in Artificial Intelligence
+and Machine Learning
+
+Asian Institute of Management
+
+## 13. Dataset Citation
+
+Chen, D. (2015). Online Retail [Dataset].
+UCI Machine Learning Repository.
+
+https://doi.org/10.24432/C5BW33

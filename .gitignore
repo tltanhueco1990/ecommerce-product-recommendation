@@ -21,6 +21,8 @@ data/processed/*
 # Model artifacts and generated outputs
 models/*
 !models/.gitkeep
+!models/README.md
+!models/rep00_config.json
 
 # Local environment and secrets
 .env

@@ -1,8 +1,10 @@
-# Initial dependencies observed in the current project notebook.
-# Pin exact versions after the project environment is finalized.
-pandas
-numpy
-matplotlib
-seaborn
-jupyter
-ipykernel
+
+# Standalone REP-00 recommendation system
+# Locally tested with Python 3.13.14
+#
+# Supports data preparation, recommendation,
+# evaluation and model artifact persistence.
+
+numpy==2.4.6
+pandas==3.0.3
+openpyxl==3.1.5

@@ -1,0 +1,16 @@
+
+# Full experimental research notebook
+# Intended for a compatible Jupyter or Colab environment.
+# Versions require separate environment validation.
+
+numpy
+pandas
+openpyxl
+matplotlib
+seaborn
+scipy
+scikit-learn
+implicit==0.7.3
+mlxtend==0.23.4
+jupyter
+ipykernel

@@ -1,0 +1,27 @@
+
+{
+  "artifact_schema_version": 1,
+  "candidate_id": "REP-00",
+  "model_name": "Personalized Repeat-Purchase",
+  "configuration": {
+    "ranking_score": "purchase_frequency",
+    "ranking_direction": "descending",
+    "secondary_ranking": "recency_days_ascending",
+    "tie_breaker": "StockCode_string_ascending"
+  },
+  "history": {
+    "start_inclusive": "2010-12-01",
+    "end_exclusive": "2011-11-10"
+  },
+  "evaluation": {
+    "primary_k": 10,
+    "k_values": [5, 10, 20],
+    "selection_metric": "NDCG@10"
+  },
+  "fallback": {
+    "method": "global_popularity",
+    "score": "distinct_purchasing_customers",
+    "preserve_native_ranking": true,
+    "discovery_excludes_history": true
+  }
+}
