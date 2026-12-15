@@ -1,4 +1,3 @@
-
 # eCommerce Product Recommendation System
 
 An applied research project investigating product
@@ -6,8 +5,7 @@ recommendations using historical customer purchase
 patterns from the UCI Online Retail dataset.
 
 Developed as a capstone project for the Postgraduate
-Diploma in Artificial Intelligence and Machine Learning
-(PGDAIML) at the Asian Institute of Management (AIM).
+Diploma in Artificial Intelligence and Machine Learning (PGDAIML) at the Asian Institute of Management (AIM).
 
 ## 1. Project Overview
 
@@ -44,15 +42,15 @@ than explicit customer ratings.
 The project uses the Online Retail dataset from the
 UCI Machine Learning Repository.
 
-| Dataset characteristic | Value |
-|---|---:|
-| Original transaction records | 541,909 |
-| Deduplicated records | 536,641 |
-| Corrected merchandise records | 391,187 |
-| Customers | 4,335 |
-| Products | 3,660 |
-| Invoices | 18,405 |
-| Merchandise value | GBP 8,737,227.64 |
+| Dataset characteristic        |            Value |
+|-------------------------------|-----------------:|
+| Original transaction records  |          541,909 |
+| Deduplicated records          |          536,641 |
+| Corrected merchandise records |          391,187 |
+| Customers                     |            4,335 |
+| Products                      |            3,660 |
+| Invoices                      |           18,405 |
+| Merchandise value             | GBP 8,737,227.64 |
 
 Dataset source:
 https://archive.ics.uci.edu/dataset/352/online+retail
@@ -69,11 +67,11 @@ The research follows chronological partitioning
 to preserve the temporal ordering of historical
 and subsequent-period transactions.
 
-| Partition | Records |
-|---|---:|
-| Training | 275,608 |
-| Validation | 52,821 |
-| Independent test | 62,758 |
+| Partition                | Records |
+|--------------------------|--------:|
+| Training                 | 275,608 |
+| Validation               |  52,821 |
+| Independent test         |  62,758 |
 | Combined historical data | 328,429 |
 
 Five recommendation families were investigated:
@@ -112,11 +110,11 @@ history-based recommendation method.
 
 ### Ranking Performance
 
-| Metric | Result |
-|---|---:|
+| Metric                            |         Result |
+|-----------------------------------|---------------:|
 | Validation native primary NDCG@10 | 0.289832372544 |
-| Test native primary NDCG@10 | 0.317717177694 |
-| Absolute difference | 0.027884805150 |
+| Test native primary NDCG@10       | 0.317717177694 |
+| Absolute difference               | 0.027884805150 |
 
 The independent test result represents offline
 ranking performance, not demonstrated commercial
@@ -124,10 +122,10 @@ uplift.
 
 ### Recommendation Coverage
 
-| Task | Native Top-10 | Fallback Top-10 |
-|---|---:|---:|
-| Primary | 91.99% | 100% |
-| Discovery | 0% | 100% |
+| Task      | Native Top-10 | Fallback Top-10 |
+|-----------|--------------:|----------------:|
+| Primary   |        91.99% |            100% |
+| Discovery |            0% |            100% |
 
 Coverage is measured within the respective eligible
 evaluation populations.
@@ -157,8 +155,7 @@ The research investigates:
 - AI and information security risks.
 - Selected standards-based governance criteria.
 
-Six standards and guidance references inform
-the governance assessment:
+Six standards and guidance references inform the governance assessment:
 
 - ISO/IEC 42001
 - ISO/IEC 23894
@@ -245,13 +242,13 @@ python -m src.model_artifact
 
 ### Local Verification Results
 
-| Module | Checks Passed |
-|---|---:|
-| Data preparation | 9/9 |
-| Recommendation | 13/13 |
-| Evaluation | 15/15 |
-| Model artifact | 8/8 |
-| Total | 45/45 |
+| Module           | Checks Passed |
+|------------------|--------------:|
+| Data preparation |           9/9 |
+| Recommendation   |         13/13 |
+| Evaluation       |         15/15 |
+| Model artifact   |           8/8 |
+| Total            |         45/45 |
 
 The standalone implementation reproduced the
 principal notebook evaluation metrics within
@@ -265,13 +262,17 @@ has not yet been demonstrated.
 
 ## 10. Research Deliverables
 
+## 10. Research Deliverables
+
 - [Research Notebook](notebooks/Tanhueco_Pillar5_Capstone.ipynb)
 - [Business Presentation](presentations/Business%20Deck.pptx)
 - [Technical Presentation](presentations/Technical%20Deck.pdf)
-- [Evaluation Evidence](reports/evaluation/)
+- [Evaluation Results](reports/evaluation/rep00_evaluation.csv)
+- [Evaluation Verification](reports/evaluation/rep00_verification.csv)
 - [Model Configuration](models/rep00_config.json)
-- [Reusable Source Code](src/)
-- [Research Reports](reports/)
+- [Reusable Source Code](src/README.md)
+- [Research Reports](reports/README.md)
+- [Governance Evidence](reports/governance/README.md)
 - [Final Research Report](reports/Tanhueco_Pillar5_Final_Report.pdf)
 
 ## 11. Intended Use and Limitations
