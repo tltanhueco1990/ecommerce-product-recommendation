@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>REP-00 | Recommendation System</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <span class="eyebrow">AIM PGDAIML | PILLAR 5</span>
+        <h1>REP-00</h1>
+        <p>E-Commerce Product Recommendation System</p>
+    </div>
+
+    <span id="service-status"
+          class="badge"
+          role="status">
+        Connecting...
+    </span>
+</header>
+
+<main class="dashboard">
+
+    <!-- Model information -->
+
+    <section class="metrics" aria-label="Model information">
+
+        <article class="metric">
+            <span>Historical Customers</span>
+            <strong id="known-customers">--</strong>
+        </article>
+
+        <article class="metric">
+            <span>Product Catalog</span>
+            <strong id="catalog-size">--</strong>
+        </article>
+
+        <article class="metric">
+            <span>Model</span>
+            <strong id="candidate-id">--</strong>
+        </article>
+
+    </section>
+
+    <!-- Recommendation controls -->
+
+    <section class="panel">
+
+        <h2>Recommendation Configuration</h2>
+
+        <form id="recommendation-form">
+
+            <div class="form-grid">
+
+                <label for="customer-id">
+                    Customer ID
+
+                    <input
+                            id="customer-id"
+                            type="number"
+                            min="1"
+                            max="999999"
+                            step="1"
+                            value="12347"
+                            required
+                    >
+                </label>
+
+                <label for="task">
+                    Recommendation Mode
+
+                    <select id="task">
+                        <option value="primary">
+                            Buy Again
+                        </option>
+
+                        <option value="discovery">
+                            Discover
+                        </option>
+                    </select>
+                </label>
+
+                <label for="recommendation-k">
+                    Recommendation Size
+
+                    <select id="recommendation-k">
+                        <option value="5">Top 5</option>
+                        <option value="10" selected>Top 10</option>
+                        <option value="20">Top 20</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <label class="checkbox-row">
+                <input id="use-fallback" type="checkbox">
+                Enable global popularity fallback
+            </label>
+
+            <button id="generate-button" type="submit">
+                Generate Recommendations
+            </button>
+
+        </form>
+
+        <p id="request-status" role="status">
+            Ready to generate recommendations.
+        </p>
+
+    </section>
+
+    <!-- Recommendation results -->
+
+    <section class="panel">
+
+        <h2>Recommendation Results</h2>
+
+        <div class="metrics">
+
+            <article class="metric">
+                <span>Returned</span>
+                <strong id="returned-count">--</strong>
+            </article>
+
+            <article class="metric">
+                <span>Native</span>
+                <strong id="native-count">--</strong>
+            </article>
+
+            <article class="metric">
+                <span>Fallback</span>
+                <strong id="fallback-count">--</strong>
+            </article>
+
+            <article class="metric">
+                <span>Completeness</span>
+                <strong id="completeness">--</strong>
+            </article>
+
+        </div>
+
+        <p id="customer-status"></p>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Stock Code</th>
+                    <th scope="col">Source</th>
+                </tr>
+                </thead>
+
+                <tbody id="recommendation-results">
+                <tr>
+                    <td colspan="3">
+                        No recommendations requested.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Reserved GenAI extension -->
+
+    <section class="panel">
+
+        <h2>Recommendation Explanation</h2>
+
+        <p id="explanation">
+            Generative AI explanations are currently disabled.
+            Recommendation rankings are produced exclusively
+            by REP-00 and its configured fallback mechanism.
+        </p>
+
+    </section>
+
+    <!-- Governance and intended use -->
+
+    <section class="panel disclaimer">
+
+        <h2>Intended Use and Limitations</h2>
+
+        <p>
+            This application is a historical research prototype
+            based on the UCI Online Retail dataset.
+        </p>
+
+        <p>
+            Native recommendations prioritize previously purchased
+            products. Discovery recommendations require the
+            popularity fallback mechanism.
+        </p>
+
+        <p>
+            Recommendation completeness does not establish
+            recommendation accuracy, commercial uplift,
+            demographic fairness or production readiness.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    Timothy Tanhueco | Asian Institute of Management |
+    Research Prototype v1.0.0
+</footer>
+
+</body>
+</html>

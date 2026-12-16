@@ -1,0 +1,231 @@
+/* =========================================================
+   REP-00 Dashboard
+   Dark research and engineering interface
+   ========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    --background: #0b1120;
+    --panel: #111c2e;
+    --border: #26374d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #22d3ee;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 5%;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 2.5rem;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+p {
+    color: var(--muted);
+}
+
+.topbar p {
+    margin: 0;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 20px;
+}
+
+.panel {
+    margin-bottom: 20px;
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.metric {
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.metric strong {
+    display: block;
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+    font: inherit;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+button {
+    padding: 12px 22px;
+    background: var(--accent);
+    color: var(--background);
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.healthy,
+.native {
+    color: var(--success);
+}
+
+.fallback {
+    color: var(--warning);
+}
+
+.error {
+    color: var(--danger);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.disclaimer {
+    border-left: 3px solid var(--warning);
+}
+
+footer {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}

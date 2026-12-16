@@ -34,3 +34,24 @@ models/*
 Thumbs.db
 .vscode/
 .idea/
+
+# ==================================================
+# Step 8: Deployment and MLOps runtime artifacts
+# ==================================================
+
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlruns/
+mlartifacts/
+
+.env
+.env.*
+!.env.example
+
+*.log

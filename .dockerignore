@@ -1,0 +1,34 @@
+# Version control and IDE
+.git
+.idea
+
+# Local Python environment
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+
+# Research materials
+data/
+notebooks/
+presentations/
+reports/
+demo/
+
+# Customer-level model artifact
+models/rep00_artifact.json
+
+# Local experiment tracking
+mlflow.db*
+mlruns/
+mlartifacts/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Generated files
+*.log

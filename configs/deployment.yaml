@@ -1,0 +1,39 @@
+# ============================================================
+# REP-00 Deployment Configuration
+# AIM PGDAIML - Pillar 5 Capstone
+# Step 8: Deployment and MLOps
+# ============================================================
+
+application:
+  name: "REP-00 Recommendation System"
+  version: "1.0.0"
+  environment: "local"
+  host: "127.0.0.1"
+  port: 8000
+
+model:
+  candidate_id: "REP-00"
+  config_path: "models/rep00_config.json"
+  artifact_path: "models/rep00_artifact.json"
+  artifact_schema_version: 1
+  expected_sha256: "532c8c20faf3c35f5a1e209b63a8eda516e673ee69ce6e0f0873cffaea99e5e5"
+
+recommendation:
+  default_k: 10
+  allowed_k:
+    - 5
+    - 10
+    - 20
+  default_task: "primary"
+  default_fallback: false
+
+monitoring:
+  enabled: true
+  log_level: "INFO"
+  log_customer_ids: false
+  track_latency: true
+  track_errors: true
+  track_coverage: true
+
+genai:
+  enabled: false
