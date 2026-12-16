@@ -260,7 +260,77 @@ documented in the research notebook.
 Independent clean-environment reproduction
 has not yet been demonstrated.
 
-## 10. Research Deliverables
+### Local Deployment and MLOps
+
+Application version: 1.0.0
+
+The selected REP-00 model is available through
+a locally deployed FastAPI application with
+an interactive recommendation interface.
+
+Deployment capabilities include:
+
+- REST API and interactive API documentation.
+- Native and fallback recommendation modes.
+- YAML-driven deployment configuration.
+- SHA-256 artifact integrity verification.
+- Operational monitoring.
+- MLflow historical experiment tracking.
+- Docker containerization.
+- GitHub Actions continuous integration.
+- Version management and rollback procedures.
+
+#### Start the Application
+
+After preparing the historical model artifact:
+
+```bash
+python -m pip install -r requirements-deployment.txt
+python -m app.main
+```
+
+Application dashboard:
+
+http://127.0.0.1:8000
+
+Interactive API documentation:
+
+http://127.0.0.1:8000/docs
+
+Operational metrics:
+
+http://127.0.0.1:8000/api/metrics
+
+#### Deployment Verification
+
+| Verification activity | Result |
+|---|---|
+| Local automated tests | 45 passed |
+| Artifact-independent tests | 10 passed |
+| Ruff application and test checks | Passed |
+| GitHub Actions CI | Passed |
+| Docker deployment | Verified |
+| Historical MLflow records | 18 registered |
+
+The 10 artifact-independent tests are included
+in the 45 local automated tests.
+
+Local testing reported one dependency
+deprecation warning.
+
+MLflow records represent retrospective imports
+of historical evaluation results.
+
+The deployment preserves the original REP-00
+ranking logic and selected model configuration.
+
+Refer to the [Deployment Guide](docs/deployment.md)
+for installation, Docker execution, monitoring,
+version management, recovery and rollback.
+
+Remote CI verifies artifact-independent behavior.
+Full independent reproduction of the historical
+research workflow remains unverified.
 
 ## 10. Research Deliverables
 
@@ -274,10 +344,12 @@ has not yet been demonstrated.
 - [Research Reports](reports/README.md)
 - [Governance Evidence](reports/governance/README.md)
 - [Final Research Report](reports/Tanhueco_Pillar5_Final_Report.pdf)
+- - [Deployment Guide](docs/deployment.md)
 
 ## 11. Intended Use and Limitations
 
-This project is an offline research prototype.
+This project is a historical research prototype
+with a locally deployed recommendation application.
 
 It is intended to support research, education and
 technical feasibility assessment of historical
