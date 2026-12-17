@@ -169,44 +169,48 @@ constitute certification or a formal conformity audit.
 
 ## 8. Repository Structure
 
-    ecommerce-product-recommendation/
-    |
-    |-- data/
-    |   |-- raw/
-    |   |-- interim/
-    |   |-- processed/
-    |   `-- README.md
-    |
-    |-- models/
-    |   |-- rep00_config.json
-    |   `-- README.md
-    |
-    |-- notebooks/
-    |   |-- Tanhueco_Pillar5_Capstone.ipynb
-    |   `-- README.md
-    |
-    |-- presentations/
-    |   |-- Business Deck.pptx
-    |   |-- Technical Deck.pdf
-    |   `-- README.md
-    |
-    |-- reports/
-    |   |-- evaluation/
-    |   |-- governance/
-    |   `-- README.md
-    |
-    |-- src/
-    |   |-- __init__.py
-    |   |-- data_preparation.py
-    |   |-- recommendation.py
-    |   |-- evaluation.py
-    |   |-- model_artifact.py
-    |   `-- README.md
-    |
-    |-- requirements.txt
-    |-- requirements-notebook.txt
-    |-- .gitignore
-    `-- README.md
+ecommerce-product-recommendation/
+|
+|-- .github/
+|   `-- workflows/
+|       `-- ci.yaml
+|-- app/
+|   |-- static/
+|   |-- templates/
+|   `-- Application and GenAI modules
+|-- configs/
+|   `-- deployment.yaml
+|-- data/
+|   |-- raw/
+|   |-- interim/
+|   |-- processed/
+|   `-- README.md
+|-- demo/
+|-- docs/
+|   |-- deployment.md
+|   `-- genai.md
+|-- models/
+|   |-- rep00_config.json
+|   `-- README.md
+|-- notebooks/
+|   |-- Tanhueco_Pillar5_Capstone.ipynb
+|   `-- README.md
+|-- presentations/
+|-- reports/
+|   |-- evaluation/
+|   |-- governance/
+|   |-- Tanhueco_Pillar5_Final_Report.pdf
+|   `-- README.md
+|-- src/
+|-- tests/
+|-- Dockerfile
+|-- requirements.txt
+|-- requirements-notebook.txt
+|-- requirements-deployment.txt
+|-- requirements-dev.txt
+|-- .dockerignore
+|-- .gitignore
+`-- README.md
 
 Raw datasets and generated customer-level model
 artifacts are retained locally and excluded from Git.
@@ -262,7 +266,8 @@ has not yet been demonstrated.
 
 ### Local Deployment and MLOps
 
-Application version: 1.0.0
+Application version: 1.1.0
+Previous verified deployment baseline: 1.0.0
 
 The selected REP-00 model is available through
 a locally deployed FastAPI application with
@@ -303,19 +308,21 @@ http://127.0.0.1:8000/api/metrics
 
 #### Deployment Verification
 
+#### Deployment Verification
+
 | Verification activity | Result |
 |---|---|
-| Local automated tests | 45 passed |
-| Artifact-independent tests | 10 passed |
+| Version 1.0.0 local automated tests | 45 passed |
+| Version 1.1.0 local automated tests | 86 passed |
 | Ruff application and test checks | Passed |
-| GitHub Actions CI | Passed |
-| Docker deployment | Verified |
+| Version 1.0.0 GitHub Actions CI | Passed |
+| Version 1.0.0 Docker deployment | Verified |
+| Version 1.1.0 Docker deployment | Verified |
 | Historical MLflow records | 18 registered |
+| Hosted GenAI inference | Verified |
+| Deterministic explanation recovery | Verified |
 
-The 10 artifact-independent tests are included
-in the 45 local automated tests.
-
-Local testing reported one dependency
+Local testing reported one existing dependency
 deprecation warning.
 
 MLflow records represent retrospective imports
@@ -325,12 +332,33 @@ The deployment preserves the original REP-00
 ranking logic and selected model configuration.
 
 Refer to the [Deployment Guide](docs/deployment.md)
-for installation, Docker execution, monitoring,
-version management, recovery and rollback.
+and [GenAI Integration Guide](docs/genai.md)
+for configuration, deployment, monitoring,
+verification and recovery procedures.
 
 Remote CI verifies artifact-independent behavior.
 Full independent reproduction of the historical
 research workflow remains unverified.
+
+## Generative AI Integration
+
+Version 1.1.0 introduces optional evidence-grounded
+explanations using OpenAI GPT-OSS 20B through
+Cloudflare Workers AI.
+
+REP-00 retains exclusive recommendation authority.
+
+The GenAI layer organizes approved explanatory
+statements without modifying product selection
+or ranking.
+
+The application supports deterministic recovery,
+output validation, opt-in inference and aggregate
+resource consumption monitoring.
+
+See the [GenAI Integration Guide](docs/genai.md)
+for architecture, configuration, verification,
+security considerations and deployment details.
 
 ## 10. Research Deliverables
 
@@ -344,7 +372,10 @@ research workflow remains unverified.
 - [Research Reports](reports/README.md)
 - [Governance Evidence](reports/governance/README.md)
 - [Final Research Report](reports/Tanhueco_Pillar5_Final_Report.pdf)
-- - [Deployment Guide](docs/deployment.md)
+- [Deployment Guide](docs/deployment.md)
+- [GenAI Integration Guide](docs/genai.md)
+- [Deployment Demonstration](demo/rep00_deployment_demo.mp4)
+- [GenAI Demonstration](demo/rep00_genai_demo.mp4)
 
 ## 11. Intended Use and Limitations
 

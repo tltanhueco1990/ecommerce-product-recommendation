@@ -53,4 +53,11 @@ jobs:
         run: ruff check app tests
 
       - name: Run artifact-independent tests
-        run: python -m pytest tests/test_ci.py -v
+        run: |
+          python -m pytest \
+            tests/test_ci.py \
+            tests/test_genai.py \
+            tests/test_prompts.py \
+            tests/test_explanation_service.py \
+            tests/test_monitoring.py \
+            tests/test_genai_settings.py -v

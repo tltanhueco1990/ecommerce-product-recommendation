@@ -1,3 +1,4 @@
+
 # ============================================================
 # REP-00 FastAPI Application
 # AIM PGDAIML - Pillar 5 Capstone
@@ -12,6 +13,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from app.cloudflare_client import CloudflareClient
+from app.explanation_service import ExplanationService
 from app.monitoring import OperationalMonitor
 from app.schemas import (
     RecommendationRequest,
@@ -43,6 +46,16 @@ async def lifespan(application: FastAPI):
 
     application.state.monitor = OperationalMonitor()
 
+    genai = settings["genai"]
+
+    application.state.cloudflare = CloudflareClient(
+        model=genai.get(
+            "model", "@cf/openai/gpt-oss-20b"
+        ),
+        timeout=genai.get("timeout_seconds", 30),
+        max_tokens=genai.get("max_tokens", 512),
+    )
+
     yield
 
 
@@ -55,10 +68,12 @@ app = FastAPI(
     version=application_settings["version"],
     description=(
         "Historical e-commerce recommendation research "
-        "prototype powered by REP-00."
+        "prototype powered by REP-00 with optional "
+        "generative AI explanations."
     ),
     lifespan=lifespan,
 )
+
 
 # ============================================================
 # Operational monitoring middleware
@@ -93,6 +108,7 @@ async def monitor_requests(request: Request, call_next):
             latency_ms=latency_ms,
         )
 
+
 # ============================================================
 # Front-end resources
 # ============================================================
@@ -106,6 +122,7 @@ app.mount(
 templates = Jinja2Templates(
     directory=PROJECT_ROOT / "app" / "templates"
 )
+
 
 # ============================================================
 # 4. Application landing endpoint
@@ -150,6 +167,7 @@ def model_metadata(request: Request):
 
     return service.get_metadata()
 
+
 # ============================================================
 # 7. Recommendation endpoint
 # ============================================================
@@ -162,7 +180,7 @@ def generate_recommendations(
         payload: RecommendationRequest,
         request: Request,
 ):
-    """Generate recommendations using the existing model."""
+    """Generate recommendations and validated explanations."""
 
     service = request.app.state.recommender
 
@@ -173,10 +191,28 @@ def generate_recommendations(
         use_fallback=payload.use_fallback,
     )
 
+    genai_enabled = (
+            settings["genai"]["enabled"]
+            and payload.use_genai
+    )
+
+    explanation_service = ExplanationService(
+        enabled=genai_enabled,
+        client=request.app.state.cloudflare,
+    )
+
+    result["explanation"] = (
+        explanation_service.explain(result)
+    )
+
     if settings["monitoring"]["enabled"]:
-        request.app.state.monitor.record_recommendation(result)
+        monitor = request.app.state.monitor
+
+        monitor.record_recommendation(result)
+        monitor.record_explanation(result.get("explanation"))
 
     return result
+
 
 # ============================================================
 # Operational metrics endpoint
@@ -187,6 +223,7 @@ def get_metrics(request: Request):
     """Return aggregate operational metrics."""
 
     return request.app.state.monitor.snapshot()
+
 
 # ============================================================
 # 8. Local application execution

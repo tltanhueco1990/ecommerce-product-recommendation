@@ -1,3 +1,4 @@
+
 # ============================================================
 # REP-00 API Schemas
 # AIM PGDAIML - Pillar 5 Capstone
@@ -10,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 # ============================================================
 # 1. Recommendation request
 # ============================================================
+
 
 class RecommendationRequest(BaseModel):
     """Validate incoming recommendation requests."""
@@ -29,6 +31,8 @@ class RecommendationRequest(BaseModel):
 
     use_fallback: bool | None = None
 
+    use_genai: bool = False
+
 
 # ============================================================
 # 2. Individual recommendation
@@ -43,7 +47,26 @@ class RecommendationItem(BaseModel):
 
 
 # ============================================================
-# 3. Recommendation response
+# 3. Explanation response
+# ============================================================
+
+class ExplanationResponse(BaseModel):
+    """Represent validated explanation content and telemetry."""
+
+    text: str
+    source: Literal["deterministic", "genai"]
+    model: str | None = None
+    status: str
+
+    latency_ms: float | None = None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    total_tokens: int | None = None
+    neurons: float | None = None
+
+
+# ============================================================
+# 4. Recommendation response
 # ============================================================
 
 class RecommendationResponse(BaseModel):
@@ -52,7 +75,6 @@ class RecommendationResponse(BaseModel):
     candidate_id: str
     known_customer: bool
     task: Literal["primary", "discovery"]
-
     requested_k: int
     returned_count: int
     native_count: int
@@ -62,3 +84,5 @@ class RecommendationResponse(BaseModel):
     complete: bool
 
     recommendations: list[RecommendationItem]
+
+    explanation: ExplanationResponse | None = None

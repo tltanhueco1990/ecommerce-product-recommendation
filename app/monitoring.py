@@ -1,6 +1,8 @@
+
 # ============================================================
 # REP-00 Operational Monitoring
 # AIM PGDAIML - Pillar 5 Capstone
+# Steps 8 and 9: MLOps and GenAI Monitoring
 # ============================================================
 
 import logging
@@ -9,15 +11,11 @@ from math import ceil
 from threading import Lock
 from time import perf_counter
 
-# ============================================================
-# 1. Operational logger
-# ============================================================
-
 logger = logging.getLogger("rep00.monitoring")
 
 
 # ============================================================
-# 2. Monitoring state
+# 1. Monitoring state
 # ============================================================
 
 class OperationalMonitor:
@@ -38,9 +36,23 @@ class OperationalMonitor:
 
         self.latencies = deque(maxlen=latency_window)
 
+        # GenAI monitoring
+        self.explanation_requests = 0
+        self.genai_success_count = 0
+        self.deterministic_count = 0
+        self.genai_disabled_count = 0
+        self.genai_fallback_count = 0
+
+        self.genai_latencies = deque(maxlen=latency_window)
+
+        self.genai_prompt_tokens = 0
+        self.genai_completion_tokens = 0
+        self.genai_total_tokens = 0
+        self.genai_neurons = 0.0
+
 
     # ========================================================
-    # 3. HTTP request monitoring
+    # 2. HTTP request monitoring
     # ========================================================
 
     def record_request(self, status_code, latency_ms):
@@ -64,7 +76,7 @@ class OperationalMonitor:
 
 
     # ========================================================
-    # 4. Recommendation monitoring
+    # 3. Recommendation monitoring
     # ========================================================
 
     def record_recommendation(self, result):
@@ -90,6 +102,62 @@ class OperationalMonitor:
 
 
     # ========================================================
+    # 4. Explanation monitoring
+    # ========================================================
+
+    def record_explanation(self, explanation):
+
+        if explanation is None:
+            return
+
+        source = explanation["source"]
+        status = explanation["status"]
+
+        with self.lock:
+
+            self.explanation_requests += 1
+
+            if source == "genai" and status == "success":
+                self.genai_success_count += 1
+
+            elif source == "deterministic":
+
+                self.deterministic_count += 1
+
+                if status == "disabled":
+                    self.genai_disabled_count += 1
+                else:
+                    self.genai_fallback_count += 1
+
+            latency = explanation.get("latency_ms")
+
+            if latency is not None and status != "disabled":
+                self.genai_latencies.append(latency)
+
+            self.genai_prompt_tokens += (
+                    explanation.get("prompt_tokens") or 0
+            )
+
+            self.genai_completion_tokens += (
+                    explanation.get("completion_tokens") or 0
+            )
+
+            self.genai_total_tokens += (
+                    explanation.get("total_tokens") or 0
+            )
+
+            self.genai_neurons += (
+                    explanation.get("neurons") or 0.0
+            )
+
+        logger.info(
+            "Explanation generated | source=%s | status=%s",
+            source,
+            status,
+        )
+
+
+    # ========================================================
     # 5. Metric calculations
     # ========================================================
 
@@ -99,10 +167,23 @@ class OperationalMonitor:
         if denominator == 0:
             return None
 
-        return round(
-            numerator / denominator * 100,
-            2,
-            )
+        return round(numerator / denominator * 100, 2)
+
+    @staticmethod
+    def latency_summary(samples):
+
+        latencies = sorted(samples)
+
+        if not latencies:
+            return None, None
+
+        mean_latency = sum(latencies) / len(latencies)
+
+        p95_latency = latencies[
+            ceil(0.95 * len(latencies)) - 1
+            ]
+
+        return round(mean_latency, 3), round(p95_latency, 3)
 
 
     # ========================================================
@@ -113,25 +194,23 @@ class OperationalMonitor:
 
         with self.lock:
 
-            latencies = sorted(self.latencies)
-
-            mean_latency = (
-                sum(latencies) / len(latencies)
-                if latencies
-                else None
+            mean_latency, p95_latency = (
+                self.latency_summary(self.latencies)
             )
 
-            p95_latency = (
-                latencies[ceil(0.95 * len(latencies)) - 1]
-                if latencies
-                else None
+            genai_mean, genai_p95 = (
+                self.latency_summary(self.genai_latencies)
+            )
+
+            genai_outcomes = (
+                    self.genai_success_count
+                    + self.genai_fallback_count
             )
 
             return {
                 "uptime_seconds": round(
-                    perf_counter() - self.started_at,
-                    2,
-                    ),
+                    perf_counter() - self.started_at, 2
+                ),
                 "request_count": self.request_count,
                 "success_count": self.success_count,
                 "error_count": self.error_count,
@@ -139,17 +218,9 @@ class OperationalMonitor:
                     self.error_count,
                     self.request_count,
                 ),
-                "latency_sample_count": len(latencies),
-                "mean_latency_ms": (
-                    round(mean_latency, 3)
-                    if mean_latency is not None
-                    else None
-                ),
-                "p95_latency_ms": (
-                    round(p95_latency, 3)
-                    if p95_latency is not None
-                    else None
-                ),
+                "latency_sample_count": len(self.latencies),
+                "mean_latency_ms": mean_latency,
+                "p95_latency_ms": p95_latency,
                 "recommendation_requests": (
                     self.recommendation_requests
                 ),
@@ -165,4 +236,38 @@ class OperationalMonitor:
                     self.fallback_requests,
                     self.recommendation_requests,
                 ),
+                "genai": {
+                    "explanation_requests": (
+                        self.explanation_requests
+                    ),
+                    "successful_explanations": (
+                        self.genai_success_count
+                    ),
+                    "deterministic_explanations": (
+                        self.deterministic_count
+                    ),
+                    "disabled_requests": (
+                        self.genai_disabled_count
+                    ),
+                    "fallback_explanations": (
+                        self.genai_fallback_count
+                    ),
+                    "success_rate_pct": self.percentage(
+                        self.genai_success_count,
+                        genai_outcomes,
+                    ),
+                    "latency_sample_count": len(
+                        self.genai_latencies
+                    ),
+                    "mean_latency_ms": genai_mean,
+                    "p95_latency_ms": genai_p95,
+                    "prompt_tokens": self.genai_prompt_tokens,
+                    "completion_tokens": (
+                        self.genai_completion_tokens
+                    ),
+                    "total_tokens": self.genai_total_tokens,
+                    "neurons_consumed": round(
+                        self.genai_neurons, 4
+                    ),
+                },
             }

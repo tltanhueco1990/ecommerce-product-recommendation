@@ -37,6 +37,7 @@ for provenance, preprocessing and temporal partitions.
 | recommendation.py | REP-00 construction and recommendation generation |
 | evaluation.py | Chronological ranking evaluation and evidence export |
 | model_artifact.py | Model serialization, restoration and verification |
+| experiment_tracking.py | Retrospective MLflow registration of historical evaluation evidence |
 
 ## 4. Execution Order
 
@@ -48,6 +49,23 @@ python -m src.recommendation
 python -m src.evaluation
 python -m src.model_artifact
 ```
+
+### Historical Experiment Tracking
+
+The historical evaluation results can be
+registered in MLflow using:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m src.experiment_tracking
+```
+
+This process imports existing evaluation
+evidence rather than executing new model
+training experiments.
+
+Refer to the [Deployment Guide](../docs/deployment.md)
+for operational context and limitations.
 
 ## 5. Verified Local Results
 
@@ -95,3 +113,12 @@ formal standards conformity.
 
 Independent clean-environment reproduction remains
 to be demonstrated.
+
+The deployed application and optional GenAI
+explanation components are maintained separately
+in the app/ directory.
+
+Refer to:
+
+- [Deployment Guide](../docs/deployment.md)
+- [GenAI Integration Guide](../docs/genai.md)

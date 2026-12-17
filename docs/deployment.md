@@ -91,7 +91,17 @@ artifact-dependent integration testing.
 
 ## 4. Version Management
 
-The verified application release is version 1.0.0.
+The original verified deployment baseline is
+version 1.0.0.
+
+The current application version is 1.1.0,
+which introduces optional GenAI explanations
+without changing the selected recommendation
+model or artifact schema.
+
+The identifiers in Sections 4.1 and 4.2
+refer specifically to the version 1.0.0
+deployment baseline.
 
 ### 4.1 Source Code Identifier
 
@@ -196,26 +206,40 @@ Docker deployment on the same host port.
 
 ### 5.5 Docker Image Construction
 
+Build the current application release:
+
 ```bash
-docker build -t rep00:1.0.0 .
+docker build -t rep00:1.1.0 .
 ```
+
+Do not overwrite the existing version 1.0.0
+or rollback-baseline image tags.
 
 ### 5.6 Docker Container Execution
 
-For Windows Git Bash:
+For Windows Git Bash, without hosted inference:
 
 ```bash
 MSYS_NO_PATHCONV=1 docker run -d \
-  --name rep00-app \
+  --name rep00-app-v110 \
   -p 127.0.0.1:8000:8000 \
   --mount "type=bind,source=$(pwd -W)/models/rep00_artifact.json,target=/app/models/rep00_artifact.json,readonly" \
-  rep00:1.0.0
+  rep00:1.1.0
 ```
 
 The model artifact is mounted read-only
 rather than embedded in the Docker image.
 
 The container executes using a non-root user.
+
+Hosted inference additionally requires
+Cloudflare credentials supplied at runtime.
+
+Refer to the [GenAI Integration Guide](genai.md)
+for credential configuration and execution.
+
+Stop any existing application container using
+host port 8000 before starting another instance.
 
 ### 5.7 Application Endpoints
 
@@ -233,19 +257,19 @@ The container executes using a non-root user.
 An existing stopped container can be restarted:
 
 ```bash
-docker start rep00-app
+docker start rep00-app-v110
 ```
 
 Inspect application logs:
 
 ```bash
-docker logs rep00-app
+docker logs rep00-app-v110
 ```
 
 Stop the container gracefully:
 
 ```bash
-docker stop rep00-app
+docker stop rep00-app-v110
 ```
 
 Restarting an existing container constitutes
@@ -289,13 +313,13 @@ introduces:
 Stop the affected application container:
 
 ```bash
-docker stop rep00-app
+docker stop rep00-app-v110
 ```
 
 Remove the stopped application container:
 
 ```bash
-docker rm rep00-app
+docker rm rep00-app-v110
 ```
 
 Verify the recovery image identifier:
@@ -412,3 +436,14 @@ It does not establish:
 
 Generative AI functionality remains disabled
 in the verified version 1.0.0 baseline.
+
+Version 1.1.0 introduces optional hosted GenAI
+inference through Cloudflare Workers AI.
+
+The recommendation application remains locally
+deployed. Hosted inference does not constitute
+cloud deployment of the complete application.
+
+See the [GenAI Integration Guide](genai.md)
+for implementation, verification, security
+considerations and limitations.

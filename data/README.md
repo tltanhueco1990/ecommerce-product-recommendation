@@ -18,7 +18,8 @@ online retailer. Monetary values are denominated in GBP.
 1. Visit the official UCI dataset page.
 2. Download the Online Retail dataset.
 3. Extract the downloaded archive if necessary.
-4. Place the original Online Retail.xlsx file in data/raw/.
+4. Place the original Excel dataset at
+   `data/raw/online retail.xlsx`.
 
 Raw datasets are excluded from Git version control.
 

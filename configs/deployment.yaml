@@ -1,12 +1,12 @@
 # ============================================================
 # REP-00 Deployment Configuration
 # AIM PGDAIML - Pillar 5 Capstone
-# Step 8: Deployment and MLOps
+# Steps 8 and 9: Deployment, MLOps and GenAI
 # ============================================================
 
 application:
   name: "REP-00 Recommendation System"
-  version: "1.0.0"
+  version: "1.1.0"
   environment: "local"
   host: "127.0.0.1"
   port: 8000
@@ -36,4 +36,8 @@ monitoring:
   track_coverage: true
 
 genai:
-  enabled: false
+  enabled: true
+  provider: "cloudflare"
+  model: "@cf/openai/gpt-oss-20b"
+  timeout_seconds: 30
+  max_tokens: 512

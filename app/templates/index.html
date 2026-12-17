@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +9,7 @@
     <title>REP-00 | Recommendation System</title>
 
     <link rel="stylesheet" href="/static/css/style.css">
-
-    <script src="/static/js/app.js" defer></script>
+    <script src="/static/js/app.js?v=1.1.0" defer></script>
 </head>
 
 <body>
@@ -21,9 +21,7 @@
         <p>E-Commerce Product Recommendation System</p>
     </div>
 
-    <span id="service-status"
-          class="badge"
-          role="status">
+    <span id="service-status" class="badge" role="status">
         Connecting...
     </span>
 </header>
@@ -79,13 +77,8 @@
                     Recommendation Mode
 
                     <select id="task">
-                        <option value="primary">
-                            Buy Again
-                        </option>
-
-                        <option value="discovery">
-                            Discover
-                        </option>
+                        <option value="primary">Buy Again</option>
+                        <option value="discovery">Discover</option>
                     </select>
                 </label>
 
@@ -105,6 +98,17 @@
                 <input id="use-fallback" type="checkbox">
                 Enable global popularity fallback
             </label>
+
+            <label class="checkbox-row">
+                <input id="use-genai" type="checkbox">
+                Enable GenAI explanation (GPT-OSS 20B)
+            </label>
+
+            <p>
+                Optional hosted inference through Cloudflare Workers AI.
+                Only approved recommendation summary evidence is
+                transmitted to the inference provider.
+            </p>
 
             <button id="generate-button" type="submit">
                 Generate Recommendations
@@ -174,16 +178,57 @@
 
     </section>
 
-    <!-- Reserved GenAI extension -->
+    <!-- GenAI explanation -->
 
-    <section class="panel">
+    <section class="panel" aria-live="polite">
 
         <h2>Recommendation Explanation</h2>
 
+        <span id="explanation-source" class="badge">
+            Awaiting request
+        </span>
+
+        <p id="explanation-model"></p>
+
         <p id="explanation">
-            Generative AI explanations are currently disabled.
-            Recommendation rankings are produced exclusively
-            by REP-00 and its configured fallback mechanism.
+            Generate recommendations to receive an explanation.
+            Hosted GenAI inference is optional.
+        </p>
+
+        <p id="explanation-status"></p>
+
+        <div class="metrics">
+
+            <article class="metric">
+                <span>Inference Latency (ms)</span>
+                <strong id="genai-latency">--</strong>
+            </article>
+
+            <article class="metric">
+                <span>Input Tokens</span>
+                <strong id="genai-input-tokens">--</strong>
+            </article>
+
+            <article class="metric">
+                <span>Completion Tokens</span>
+                <strong id="genai-output-tokens">--</strong>
+            </article>
+
+            <article class="metric">
+                <span>Total Tokens</span>
+                <strong id="genai-total-tokens">--</strong>
+            </article>
+
+            <article class="metric">
+                <span>Neurons Consumed</span>
+                <strong id="genai-neurons">--</strong>
+            </article>
+
+        </div>
+
+        <p>
+            Explanations use validated, approved statements.
+            REP-00 remains the authoritative recommendation engine.
         </p>
 
     </section>
@@ -206,6 +251,12 @@
         </p>
 
         <p>
+            GenAI organizes approved explanatory statements.
+            It does not select products, change rankings or
+            predict purchase probabilities.
+        </p>
+
+        <p>
             Recommendation completeness does not establish
             recommendation accuracy, commercial uplift,
             demographic fairness or production readiness.
@@ -217,7 +268,7 @@
 
 <footer>
     Timothy Tanhueco | Asian Institute of Management |
-    Research Prototype v1.0.0
+    Research Prototype v1.1.0
 </footer>
 
 </body>

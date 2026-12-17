@@ -1,7 +1,9 @@
+
 "use strict";
 
 // =========================================================
 // REP-00 Front-end Controller
+// Steps 8 and 9: Deployment and GenAI
 // =========================================================
 
 const byId = (id) => document.getElementById(id);
@@ -18,7 +20,6 @@ const status = byId("request-status");
 async function fetchJSON(url, options = {}) {
 
     const response = await fetch(url, options);
-
     const data = await response.json();
 
     if (!response.ok) {
@@ -79,7 +80,12 @@ function clearResults() {
         "returned-count",
         "native-count",
         "fallback-count",
-        "completeness"
+        "completeness",
+        "genai-latency",
+        "genai-input-tokens",
+        "genai-output-tokens",
+        "genai-total-tokens",
+        "genai-neurons"
     ]) {
         byId(id).textContent = "--";
     }
@@ -87,11 +93,103 @@ function clearResults() {
     byId("customer-status").textContent = "";
 
     byId("recommendation-results").replaceChildren();
+
+    byId("explanation-source").textContent = "Processing...";
+    byId("explanation-source").className = "badge";
+
+    byId("explanation-model").textContent = "";
+    byId("explanation-status").textContent = "";
+
+    byId("explanation").textContent =
+        "Preparing recommendation explanation...";
 }
 
 
 // =========================================================
-// 4. Render recommendation results
+// 4. Inference telemetry formatting
+// =========================================================
+
+function formatMetric(value, decimals = 0) {
+
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+        return "--";
+    }
+
+    return value.toLocaleString(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+    });
+}
+
+
+// =========================================================
+// 5. Render recommendation explanation
+// =========================================================
+
+function renderExplanation(explanation) {
+
+    if (!explanation) {
+
+        byId("explanation-source").textContent = "Unavailable";
+
+        byId("explanation").textContent =
+            "No explanation was returned by the service.";
+
+        return;
+    }
+
+    const generated = explanation.source === "genai";
+
+    byId("explanation-source").textContent =
+        generated
+            ? "GenAI-assisted"
+            : "Deterministic";
+
+    byId("explanation-source").className =
+        generated ? "badge healthy" : "badge";
+
+    byId("explanation-model").textContent =
+        generated
+            ? `Cloudflare Workers AI | ${explanation.model}`
+            : "Local evidence-based explanation";
+
+    byId("explanation").textContent = explanation.text;
+
+    if (explanation.status === "success") {
+
+        byId("explanation-status").textContent =
+            "Hosted inference completed and output validated.";
+
+    } else if (explanation.status === "disabled") {
+
+        byId("explanation-status").textContent =
+            "Hosted inference was not enabled for this request.";
+
+    } else {
+
+        byId("explanation-status").textContent =
+            `Local explanation used: ${explanation.status}.`;
+    }
+
+    byId("genai-latency").textContent =
+        formatMetric(explanation.latency_ms, 2);
+
+    byId("genai-input-tokens").textContent =
+        formatMetric(explanation.prompt_tokens);
+
+    byId("genai-output-tokens").textContent =
+        formatMetric(explanation.completion_tokens);
+
+    byId("genai-total-tokens").textContent =
+        formatMetric(explanation.total_tokens);
+
+    byId("genai-neurons").textContent =
+        formatMetric(explanation.neurons, 4);
+}
+
+
+// =========================================================
+// 6. Render recommendation results
 // =========================================================
 
 function renderResults(data) {
@@ -112,6 +210,9 @@ function renderResults(data) {
         data.known_customer
             ? "Known historical customer"
             : "Customer not found in historical data";
+
+    // CA-04: Render explanations before checking for empty results.
+    renderExplanation(data.explanation);
 
     const tbody = byId("recommendation-results");
 
@@ -135,7 +236,6 @@ function renderResults(data) {
         const row = tbody.insertRow();
 
         row.insertCell().textContent = item.rank;
-
         row.insertCell().textContent = item.stock_code;
 
         const source = row.insertCell();
@@ -151,7 +251,7 @@ function renderResults(data) {
 
 
 // =========================================================
-// 5. Recommendation request
+// 7. Recommendation request
 // =========================================================
 
 form.addEventListener("submit", async (event) => {
@@ -162,15 +262,20 @@ form.addEventListener("submit", async (event) => {
 
     clearResults();
 
-    status.textContent = "Generating recommendations...";
-    status.className = "";
-
     const payload = {
         customer_id: Number(byId("customer-id").value),
         k: Number(byId("recommendation-k").value),
         task: byId("task").value,
-        use_fallback: byId("use-fallback").checked
+        use_fallback: byId("use-fallback").checked,
+        use_genai: byId("use-genai").checked
     };
+
+    status.textContent =
+        payload.use_genai
+            ? "Generating recommendations and GenAI explanation..."
+            : "Generating recommendations...";
+
+    status.className = "";
 
     try {
 
@@ -186,15 +291,21 @@ form.addEventListener("submit", async (event) => {
 
         renderResults(data);
 
-        status.textContent = "Recommendation request completed.";
+        status.textContent =
+            "Recommendation request completed.";
 
         status.className = "healthy";
 
     } catch (error) {
 
         status.textContent = error.message;
-
         status.className = "error";
+
+        byId("explanation-source").textContent = "Unavailable";
+        byId("explanation-source").className = "badge error";
+
+        byId("explanation").textContent =
+            "The recommendation request could not be completed.";
 
     } finally {
 
@@ -204,7 +315,7 @@ form.addEventListener("submit", async (event) => {
 
 
 // =========================================================
-// 6. Initialize application
+// 8. Initialize application
 // =========================================================
 
 initialize();
